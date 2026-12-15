@@ -140,3 +140,19 @@ def test_peak_hours_start_at_6_pm():
     # Badminton 400/hour on a Monday: 6 PM is peak -> 500
     assert pricing.hourly_rate(400, "2026-12-14", 18) == 500
     assert pricing.quote(400, "2026-12-14", 17, 2)["total"] == 1062  # 400 + 500, + 18% GST
+
+
+def test_last_slot_9_pm_is_bookable():
+    assert pricing.check_slot(21, 1) is None
+    assert pricing.check_slot(19, 3) is None
+    assert pricing.check_slot(20, 3) == "Arena closes at 22:00"
+    assert pricing.check_slot(21, 2) == "Arena closes at 22:00"
+
+
+def test_quote_9_pm_via_api(client):
+    response = client.get("/api/quote?court_id=4&date=2026-12-15&start_hour=21&hours=1")
+    assert response.status_code == 200
+    assert response.get_json()["total"] == 590
+    bad = client.get("/api/quote?court_id=3&date=2026-12-14&start_hour=20&hours=3")
+    assert bad.status_code == 400
+    assert bad.get_json()["details"] == {"slot": "Arena closes at 22:00"}
