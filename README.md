@@ -40,3 +40,4 @@ Test accounts: `arun@example.com / Arun@2026` (customer), `nandhini@aadukalam.in
 | GET /api/bookings/mine | yes | My bookings |
 | POST /api/bookings/<id>/cancel | owner or staff | Cancel |
 | GET /api/admin/bookings?date= | staff | All bookings for a day |
+# jrba-fullstack-421623104164
