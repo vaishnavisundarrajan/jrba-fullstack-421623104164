@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aadukalam Sports Arena - Book a court</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Aadukalam Sports Arena</h1>
+    <p>Salem &middot; open 6 AM to 10 PM</p>
+  </header>
+
+  <main>
+    <section id="account" aria-label="Account">
+      <div id="user-box" hidden>
+        <p id="user-info"></p>
+        <button type="button" id="logout-btn">Log out</button>
+      </div>
+
+      <div id="auth-forms">
+        <form id="login-form">
+          <h2>Log in</h2>
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+          <button type="submit">Log in</button>
+        </form>
+
+        <form id="register-form">
+          <h2>New customer? Register</h2>
+          <label for="reg-name">Name</label>
+          <input id="reg-name" type="text" autocomplete="name" required>
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" autocomplete="email" required>
+          <label for="reg-password">Password (8+ characters, a letter and a digit)</label>
+          <input id="reg-password" type="password" autocomplete="new-password" required>
+          <button type="submit">Register</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="booking" aria-label="Book a court">
+      <h2>Book a court</h2>
+      <label for="court-select">Court</label>
+      <select id="court-select"></select>
+
+      <label for="date-input">Date</label>
+      <input id="date-input" type="date">
+
+      <p id="slots-heading">Pick a start time</p>
+      <div id="slots" role="group" aria-labelledby="slots-heading"></div>
+
+      <label for="hours-select">Hours</label>
+      <select id="hours-select">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+      </select>
+
+      <p id="quote" aria-live="polite"></p>
+      <button type="button" id="book-btn">Book</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="mine" aria-label="My bookings">
+      <h2>My bookings</h2>
+      <ul id="my-bookings"></ul>
+    </section>
+  </main>
+
+  <script src="/static/quote.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
