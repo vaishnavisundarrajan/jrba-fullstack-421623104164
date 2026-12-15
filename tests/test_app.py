@@ -156,3 +156,11 @@ def test_quote_9_pm_via_api(client):
     bad = client.get("/api/quote?court_id=3&date=2026-12-14&start_hour=20&hours=3")
     assert bad.status_code == 400
     assert bad.get_json()["details"] == {"slot": "Arena closes at 22:00"}
+
+
+def test_gst_rounds_half_up():
+    result = pricing.quote(300, "2026-12-14", 19, 1)  # Cricket Net, Monday 7 PM
+    assert result["subtotal"] == 375
+    assert result["gst"] == 68  # 67.5 rounds up
+    assert result["total"] == 443
+    assert pricing.quote(1200, "2026-12-12", 18, 2)["total"] == 3776
