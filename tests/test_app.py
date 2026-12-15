@@ -1,4 +1,5 @@
 import os
+# AI-assisted (Claude), checked by me
 os.environ["DATABASE_PATH"] = "test_arena.db"  # tests use their own database
 
 import pytest

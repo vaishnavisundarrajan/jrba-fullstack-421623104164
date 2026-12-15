@@ -1,4 +1,5 @@
 # app.py - Aadukalam Sports Arena: Flask API, login and booking page server
+# AI-assisted (Claude), checked by me - routes, validation and error handlers
 import os
 import re
 import sqlite3
