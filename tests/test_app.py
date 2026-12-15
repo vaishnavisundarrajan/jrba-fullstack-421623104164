@@ -132,3 +132,11 @@ def test_quote_endpoint_requires_contract_names(client):
     assert old_name.status_code == 400
     assert "start_hour" in old_name.get_json()["details"]
     assert client.get("/api/quote?court_id=6&date=2026-12-14&start_hour=9&hours=1").status_code == 404
+
+
+def test_peak_hours_start_at_6_pm():
+    assert pricing.is_peak(18) is True
+    assert pricing.is_peak(17) is False
+    # Badminton 400/hour on a Monday: 6 PM is peak -> 500
+    assert pricing.hourly_rate(400, "2026-12-14", 18) == 500
+    assert pricing.quote(400, "2026-12-14", 17, 2)["total"] == 1062  # 400 + 500, + 18% GST
