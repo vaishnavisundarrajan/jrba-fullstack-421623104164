@@ -18,3 +18,9 @@ test("quoteSummary shows the total from the contract field 'total' (T2)", () => 
   const text = q.quoteSummary({ subtotal: 3200, gst: 576, total: 3776, lines: [{}, {}] });
   assert.strictEqual(text, "2 hours: ₹3,200 + GST ₹576 = ₹3,776");
 });
+
+test("todayISO uses Indian time, not UTC (T6)", () => {
+  // 20:00 UTC on 12 Dec is 01:30 on 13 Dec in India
+  assert.strictEqual(q.todayISO(new Date("2026-12-12T20:00:00Z")), "2026-12-13");
+  assert.strictEqual(q.todayISO(new Date("2026-12-12T10:00:00Z")), "2026-12-12");
+});
