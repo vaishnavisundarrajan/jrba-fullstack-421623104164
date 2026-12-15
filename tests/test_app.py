@@ -164,3 +164,25 @@ def test_gst_rounds_half_up():
     assert result["gst"] == 68  # 67.5 rounds up
     assert result["total"] == 443
     assert pricing.quote(1200, "2026-12-12", 18, 2)["total"] == 3776
+
+
+def test_production_refuses_default_secret():
+    import subprocess, sys
+    env = {**os.environ, "APP_ENV": "production"}
+    env.pop("SECRET_KEY", None)
+    result = subprocess.run([sys.executable, "-c", "import app"], env=env,
+                            capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "SECRET_KEY must be set in production" in result.stderr
+
+
+def test_unexpected_crash_returns_json_500(client):
+    def boom():
+        raise ValueError("boom")
+    arena.app.view_functions["health"] = boom
+    try:
+        response = client.get("/api/health")
+    finally:
+        arena.app.view_functions["health"] = arena.health
+    assert response.status_code == 500
+    assert response.get_json() == {"error": "Internal server error"}
